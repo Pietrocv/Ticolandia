@@ -1,4 +1,4 @@
-export type Expense = {id:string;title:string;scope:string;category:string;supplier:string;notes:string;created:string;excluded?:number;review?:string};
+export type Expense = {id:string;title:string;scope:string;category:string;supplier:string;notes:string;created:string;excluded?:number;review?:string;material_details?:string};
 export type Installment = {id:string;expense_id:string;number:number;due:string;expected:number;paid:number;paid_date:string|null;revision:number;settled_unknown?:number;projected?:number};
 export type Receipt = {id:string;name:string;expense_id:string|null;notes:string;created:string};
 export type Property = {price:number;downPayment:number;principal:number;mortgageId:string;referenceBalance:number|null;referenceAfter:number|null;balanceSchedule?:{number:number;month:string;balance:number}[];notes:string};
@@ -17,3 +17,4 @@ export function monthDate(first:string,index:number){const [y,m,d]=first.split('
 export function schedule(total:number,count:number,first:string){const base=Math.floor(total/count),extra=total%count;return Array.from({length:count},(_,i)=>({number:i+1,expected:base+(i<extra?1:0),due:monthDate(first,i)}));}
 export function totals(rows:Installment[]){return rows.reduce((a,i)=>({expected:a.expected+i.expected,paid:a.paid+i.paid,balance:a.balance+balance(i)}),{expected:0,paid:0,balance:0});}
 export function csvCell(v:unknown){let s=String(v??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+

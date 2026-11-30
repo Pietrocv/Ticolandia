@@ -1,0 +1,1 @@
+ALTER TABLE `expenses` ADD `material_details` text DEFAULT '' NOT NULL;
